@@ -1,0 +1,1023 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAJEX — Limpieza y Desazolve · Tepatitlán · Altos de Jalisco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #0052CC;
+    --azul-oscuro: #003A9B;
+    --azul-neon: #1E90FF;
+    --negro: #0A0A0F;
+    --gris-oscuro: #111118;
+    --gris-medio: #1C1C28;
+    --gris-borde: #2A2A3E;
+    --blanco: #F4F6FF;
+    --blanco-suave: #C8D0F0;
+    --acento: #00D4FF;
+    --verde: #00E676;
+    --naranja: #FF6B00;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gris-borde);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: var(--blanco);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--acento); }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--acento);
+    color: var(--negro);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #fff; transform: scale(1.04); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,82,204,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--acento);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--verde);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--blanco);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .accent { 
+    color: transparent;
+    -webkit-text-stroke: 2px var(--acento);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--blanco-suave);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--azul);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 2px solid var(--azul);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::after { transform: translateX(100%); }
+  .btn-primary:hover { background: var(--azul-oscuro); border-color: var(--azul-neon); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: transparent;
+    color: var(--blanco);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 2px solid var(--gris-borde);
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--acento); color: var(--acento); }
+
+  /* ─── HERO CARD ─── */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-card {
+    background: var(--gris-medio);
+    border: 1px solid var(--gris-borde);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul), var(--acento));
+  }
+
+  .contact-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--acento);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-card-sub {
+    font-size: 0.9rem;
+    color: var(--blanco-suave);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .contact-big-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-neon) 100%);
+    color: #fff;
+    text-decoration: none;
+    padding: 1.4rem 1.8rem;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(0,82,204,0.4);
+    margin-bottom: 1rem;
+  }
+  .contact-big-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0,82,204,0.6);
+  }
+
+  .contact-big-btn .icon-wrap {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .contact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .contact-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--blanco);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-mini:hover { border-color: var(--acento); background: rgba(0,212,255,0.05); }
+
+  .contact-mini .cm-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .cm-icon.wa { background: rgba(37,211,102,0.2); color: #25D366; }
+  .cm-icon.fb { background: rgba(24,119,242,0.2); color: #1877F2; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .stat-box {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-borde);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--acento);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--blanco-suave);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+
+  /* ─── STRIP ─── */
+  .strip {
+    background: var(--azul);
+    padding: 1rem 2.5rem;
+    display: flex;
+    gap: 3rem;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .strip-inner {
+    display: flex;
+    gap: 4rem;
+    animation: scroll-strip 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes scroll-strip {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .strip-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .strip-item::before { content: '◆'; color: var(--acento); font-size: 0.5rem; }
+
+  /* ─── SERVICES ─── */
+  .section {
+    padding: 6rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--acento);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  .service-card {
+    background: var(--gris-medio);
+    border: 1px solid var(--gris-borde);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .service-card:hover { border-color: var(--acento); transform: translateY(-5px); }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--azul), var(--acento));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(0,82,204,0.3), rgba(0,212,255,0.15));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--blanco-suave);
+    font-weight: 300;
+  }
+
+  /* ─── WHY ─── */
+  .why-section {
+    background: var(--gris-medio);
+    border-top: 1px solid var(--gris-borde);
+    border-bottom: 1px solid var(--gris-borde);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .why-check {
+    width: 36px; height: 36px;
+    background: rgba(0,230,118,0.15);
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--verde);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .why-text-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .why-text-desc {
+    font-size: 0.87rem;
+    color: var(--blanco-suave);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .big-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(0,212,255,0.2);
+    user-select: none;
+    margin-bottom: -1rem;
+    display: block;
+  }
+
+  .big-number-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: var(--acento);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .big-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--blanco-suave);
+    font-weight: 300;
+    max-width: 380px;
+  }
+
+  /* ─── BIG CTA ─── */
+  .cta-section {
+    text-align: center;
+    padding: 6rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,82,204,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title span { color: var(--acento); }
+
+  .cta-desc {
+    font-size: 1rem;
+    color: var(--blanco-suave);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .cta-phone-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-neon) 100%);
+    color: #fff;
+    text-decoration: none;
+    padding: 1.5rem 3rem;
+    border-radius: 12px;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 10px 40px rgba(0,82,204,0.5);
+    position: relative;
+    z-index: 1;
+  }
+  .cta-phone-big:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0,82,204,0.7);
+  }
+
+  .pulse-ring {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    border-radius: 12px;
+    border: 2px solid rgba(0,212,255,0.5);
+    animation: pulse-ring 2s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.12); opacity: 0; }
+  }
+
+  .cta-sub-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-sub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--blanco-suave);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .cta-sub-link:hover { border-color: var(--acento); color: var(--acento); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--gris-oscuro);
+    border-top: 1px solid var(--gris-borde);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--blanco);
+  }
+  .footer-logo span { color: var(--acento); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(200,208,240,0.5);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .footer-area {
+    font-size: 0.8rem;
+    color: var(--blanco-suave);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 5.5rem 1.5rem 3rem; }
+    .hero::before, .hero::after { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-row { grid-template-columns: 1fr 1fr; }
+    .cta-phone-big { padding: 1.2rem 2rem; }
+    footer { flex-direction: column; text-align: center; }
+    nav { padding: 1rem 1.5rem; }
+    .section { padding: 4rem 1.5rem; }
+  }
+
+  @media (max-width: 560px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stats-row .stat-box:last-child { grid-column: 1/-1; }
+    .contact-row { grid-template-columns: 1fr; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+
+  .hero-right { animation: fadeUp 0.7s ease 0.3s both; }
+
+  /* stars bg */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 1px; height: 1px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background stars -->
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MAJ<span>EX</span></a>
+  <a href="tel:3315576119" class="nav-cta">
+    📞 +52 331 557 6119
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="position:relative;z-index:1;">
+  <div class="hero-left">
+    <div class="hero-badge">🟢 SERVICIO DISPONIBLE · TEPATITLÁN Y LOS ALTOS</div>
+    <h1 class="hero-title">
+      LIMPIE<span class="accent">ZA</span><br>
+      Y DESAZOLVE<br>
+      PROFESIONAL
+    </h1>
+    <p class="hero-desc">
+      Fosas sépticas, trampas de grasa, aceites, residuos lácteos y aguas residuales. Servicio profesional en Tepatitlán y toda la región de Los Altos de Jalisco.
+    </p>
+    <!-- Servicios inline chips -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+      <span style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--blanco-suave);font-size:0.75rem;padding:0.3rem 0.8rem;border-radius:100px;white-space:nowrap;">🪣 Fosas Sépticas</span>
+      <span style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--blanco-suave);font-size:0.75rem;padding:0.3rem 0.8rem;border-radius:100px;white-space:nowrap;">🛢 Trampas de Grasa</span>
+      <span style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--blanco-suave);font-size:0.75rem;padding:0.3rem 0.8rem;border-radius:100px;white-space:nowrap;">🧴 Aceites</span>
+      <span style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--blanco-suave);font-size:0.75rem;padding:0.3rem 0.8rem;border-radius:100px;white-space:nowrap;">🥛 Residuos Lácteos</span>
+      <span style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--blanco-suave);font-size:0.75rem;padding:0.3rem 0.8rem;border-radius:100px;white-space:nowrap;">💧 Aguas Residuales</span>
+    </div>
+    <div class="hero-btns">
+      <a href="tel:3315576119" class="btn-primary">📞 Llamar ahora</a>
+      <a href="http://wa.link/c7jwu1" target="_blank" class="btn-ghost">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- CONTACT CARD -->
+    <div class="contact-card">
+      <div class="contact-card-label">// Contáctanos ahora</div>
+      <div class="contact-card-title">¿NECESITAS SERVICIO?</div>
+      <div class="contact-card-sub">Tepatitlán y toda la región de Los Altos · Respuesta rápida</div>
+
+      <!-- TELÉFONO — lo más importante -->
+      <a href="tel:3315576119" class="contact-big-btn">
+        <span>331 557 6119</span>
+        <span class="icon-wrap">📞</span>
+      </a>
+
+      <!-- WHATSAPP — igual de importante -->
+      <a href="http://wa.link/c7jwu1" target="_blank" class="contact-big-btn" style="background:linear-gradient(135deg,#128C7E 0%,#25D366 100%);box-shadow:0 8px 30px rgba(37,211,102,0.35);margin-bottom:1rem;">
+        <span>WhatsApp</span>
+        <span class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 448 512" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157z"/></svg>
+        </span>
+      </a>
+
+      <!-- Facebook secundario -->
+      <div class="contact-row">
+        <a href="https://www.facebook.com/people/Majex-tratamientos/61571631502000/" target="_blank" class="contact-mini">
+          <div class="cm-icon fb">
+            <svg width="18" height="18" viewBox="0 0 512 512" fill="currentColor"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+          </div>
+          <span>Facebook</span>
+        </a>
+        <a href="mailto:majextratamientos@gmail.com" class="contact-mini" style="opacity:0.6;">
+          <div class="cm-icon" style="background:rgba(200,208,240,0.08);color:var(--blanco-suave);font-size:1rem;">✉</div>
+          <span style="font-size:0.75rem;color:var(--blanco-suave);">Correo</span>
+        </a>
+      </div>
+
+      <!-- Email discreto -->
+      <div style="margin-top:0.8rem;text-align:center;">
+        <a href="mailto:majextratamientos@gmail.com" style="font-size:0.68rem;color:rgba(200,208,240,0.35);font-family:'Space Mono',monospace;text-decoration:none;letter-spacing:0.3px;transition:color 0.2s;" onmouseover="this.style.color='rgba(200,208,240,0.6)'" onmouseout="this.style.color='rgba(200,208,240,0.35)'">majextratamientos@gmail.com</a>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num">+7K</div>
+        <div class="stat-label">Clientes satisfechos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">24H</div>
+        <div class="stat-label">Servicio rápido</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garantía de trabajo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Aguas Residuales</span>
+    <span class="strip-item">Fosas Sépticas</span>
+    <span class="strip-item">Desazolve</span>
+    <span class="strip-item">Tepatitlán</span>
+    <span class="strip-item">Altos de Jalisco</span>
+    <span class="strip-item">Hogares</span>
+    <span class="strip-item">Restaurantes</span>
+    <span class="strip-item">Industrias</span>
+    <!-- duplicate for infinite scroll -->
+    <span class="strip-item">Aguas Residuales</span>
+    <span class="strip-item">Fosas Sépticas</span>
+    <span class="strip-item">Desazolve</span>
+    <span class="strip-item">Tepatitlán</span>
+    <span class="strip-item">Altos de Jalisco</span>
+    <span class="strip-item">Hogares</span>
+    <span class="strip-item">Restaurantes</span>
+    <span class="strip-item">Industrias</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div style="max-width:1200px;margin:0 auto;position:relative;z-index:1;">
+<section class="section">
+  <span class="section-tag">// Nuestros servicios</span>
+  <h2 class="section-title">LO QUE<br>HACEMOS</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🪣</div>
+      <h3 class="service-title">FOSAS SÉPTICAS</h3>
+      <p class="service-desc">Limpieza y desazolve profesional de fosas sépticas. Mantenemos tus instalaciones en óptimas condiciones para hogares, restaurantes e industrias.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛢</div>
+      <h3 class="service-title">TRAMPAS DE GRASA Y ACEITES</h3>
+      <p class="service-desc">Limpieza de trampas de grasa, aceites y residuos de cocina industrial. Servicio esencial para restaurantes, cocinas y procesadoras de alimentos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🥛</div>
+      <h3 class="service-title">RESIDUOS LÁCTEOS</h3>
+      <p class="service-desc">Manejo especializado de residuos lácteos para queserías, pasteurizadoras y plantas de procesamiento. Solución adaptada al sector agropecuario de Los Altos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <h3 class="service-title">AGUAS RESIDUALES</h3>
+      <p class="service-desc">Recolección y manejo de aguas residuales de forma eficiente y sostenible. Contribuimos a la protección del medio ambiente y la salud pública.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏭</div>
+      <h3 class="service-title">SERVICIO INDUSTRIAL</h3>
+      <p class="service-desc">Atendemos empresas e industrias de cualquier tamaño con equipos de alto desempeño. Contamos con unidades especializadas para grandes volúmenes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3 class="service-title">HOGARES Y COMERCIOS</h3>
+      <p class="service-desc">Servicio residencial y comercial en Tepatitlán y toda la región de Los Altos de Jalisco. Atención rápida, precios accesibles y trabajo garantizado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" style="padding:0;">
+<div class="section why-grid">
+  <div>
+    <span class="section-tag">// ¿Por qué elegirnos?</span>
+    <h2 class="section-title">CALIDAD QUE<br>SE NOTA</h2>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-text-title">Garantía de servicio</div>
+          <div class="why-text-desc">Cada trabajo está respaldado. Si no quedas satisfecho, regresamos sin costo adicional.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-text-title">Servicio en tiempo y forma</div>
+          <div class="why-text-desc">Cumplimos con los horarios acordados. Tu tiempo es valioso y lo respetamos.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-text-title">Precios muy bajos</div>
+          <div class="why-text-desc">Tarifa justa y transparente. Sin cobros ocultos ni sorpresas al final del servicio.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-text-title">Cobertura en toda la región</div>
+          <div class="why-text-desc">Tepatitlán, Lagos de Moreno, Arandas y toda la zona de los Altos de Jalisco.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <span class="big-number">7K+</span>
+    <span class="big-number-label">CLIENTES SATISFECHOS</span>
+    <p class="big-desc">Años de experiencia nos respaldan. Hemos atendido a miles de familias y empresas en toda la región de los Altos de Jalisco con resultados comprobados.</p>
+
+    <div style="margin-top:2rem;display:flex;gap:1rem;">
+      <a href="tel:3315576119" class="btn-primary">📞 Llamar ahora</a>
+      <a href="http://wa.link/c7jwu1" target="_blank" class="btn-ghost">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" style="position:relative;z-index:1;">
+  <span class="section-tag">// Contacto directo</span>
+  <h2 class="cta-title">
+    ¿LISTO PARA<br>
+    <span>RESOLVER TU</span><br>
+    PROBLEMA?
+  </h2>
+  <p class="cta-desc">No esperes más. Un solo llamado es suficiente para programar tu servicio. Atención rápida, precio justo, trabajo garantizado.</p>
+
+  <div style="position:relative;display:inline-block;">
+    <a href="tel:3315576119" class="cta-phone-big">
+      📞 +52 331 557 6119
+    </a>
+    <div class="pulse-ring"></div>
+  </div>
+
+  <div class="cta-sub-links">
+    <a href="http://wa.link/c7jwu1" target="_blank" class="cta-sub-link">
+      💬 WhatsApp
+    </a>
+    <a href="https://www.facebook.com/people/Majex-tratamientos/61571631502000/" target="_blank" class="cta-sub-link">
+      📘 Facebook
+    </a>
+    <a href="mailto:majextratamientos@gmail.com" class="cta-sub-link" style="opacity:0.55;font-size:0.8rem;">
+      ✉ majextratamientos@gmail.com
+    </a>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MAJ<span>EX</span></div>
+  <div style="display:flex;flex-direction:column;gap:0.3rem;align-items:center;">
+    <div class="footer-area">📍 Tepatitlán · Los Altos de Jalisco</div>
+    <a href="mailto:majextratamientos@gmail.com" style="font-size:0.72rem;color:rgba(200,208,240,0.35);font-family:'Space Mono',monospace;text-decoration:none;">majextratamientos@gmail.com</a>
+  </div>
+  <div class="footer-copy">© 2026 MAJEX · Todos los derechos reservados</div>
+</footer>
+
+<script>
+  // Estrellas de fondo
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      opacity: ${Math.random() * 0.5 + 0.1};
+      width: ${Math.random() > 0.9 ? 2 : 1}px;
+      height: ${Math.random() > 0.9 ? 2 : 1}px;
+    `;
+    starsEl.appendChild(star);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.service-card, .why-item, .stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
